@@ -1,73 +1,74 @@
-# Welcome to your Lovable project
+# Berita Update - Portal Berita Terkini
 
-## Project info
+Portal berita online terkini yang menyajikan informasi lokal dan nasional dari berbagai bidang: berita, science, lifestyle, hiburan, olahraga, ekonomi, dan otomotif.
 
-**URL**: https://lovable.dev/projects/d780f074-52d1-4074-b194-686d4f28b61d
+🌐 **Live Site**: https://wiwink15-hub.github.io/
 
-## How can I edit this code?
+## Development
 
-There are several ways of editing your application.
+Jalankan development server:
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/d780f074-52d1-4074-b194-686d4f28b61d) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Server akan berjalan di `http://localhost:5000`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Build untuk Production
 
-**Use GitHub Codespaces**
+```bash
+npm run build
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+Hasil build akan tersimpan di folder `dist/`
 
-## What technologies are used for this project?
+## Deploy ke GitHub Pages
 
-This project is built with:
+Proyek ini sudah dikonfigurasi untuk deploy otomatis ke GitHub Pages. Setiap kali Anda push ke branch `main`, GitHub Actions akan otomatis:
 
-- Vite
+1. Build proyek
+2. Deploy ke GitHub Pages di https://wiwink15-hub.github.io/
+
+### Setup GitHub Pages
+
+1. Pastikan GitHub Pages sudah diaktifkan di repository settings
+2. Set source ke "GitHub Actions"
+3. Push perubahan ke branch `main`
+
+### Konfigurasi
+
+- **Vite Config**: Menggunakan `base: '/'` untuk deployment di root directory
+- **Router**: Menggunakan BrowserRouter dengan dukungan SPA routing di GitHub Pages
+- **404 Handling**: File `404.html` menangani routing SPA
+- **Assets**: File `.nojekyll` memastikan semua assets dimuat dengan benar
+
+## Teknologi yang Digunakan
+
+- React 18
 - TypeScript
-- React
-- shadcn-ui
+- Vite
+- React Router
 - Tailwind CSS
+- Shadcn UI Components
+- Radix UI
+- Tanstack Query
 
-## How can I deploy this project?
+## Struktur Proyek
 
-Simply open [Lovable](https://lovable.dev/projects/d780f074-52d1-4074-b194-686d4f28b61d) and click on Share -> Publish.
+```
+├── public/          # File statis
+├── src/
+│   ├── components/  # Komponen React
+│   ├── pages/       # Halaman aplikasi
+│   ├── data/        # Data artikel
+│   ├── lib/         # Utilities
+│   └── hooks/       # Custom hooks
+├── .github/
+│   └── workflows/   # GitHub Actions workflows
+└── dist/            # Output build (generated)
+```
 
-## Can I connect a custom domain to my Lovable project?
+## License
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+MIT
